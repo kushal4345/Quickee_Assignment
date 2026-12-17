@@ -1,0 +1,134 @@
+.calm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.calm-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.calm-input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #c9c3b8;
+  border-radius: 6px;
+  background: #ffffff;
+  font-size: 15px;
+}
+
+.calm-input:focus {
+  border-color: var(--electric-cobalt);
+}
+
+.calm-error {
+  font-size: 12px;
+  color: var(--danger-red);
+  font-weight: 600;
+}
+
+.calm-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 520px) {
+  .calm-grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.upi-tiles,
+.bank-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tile-btn {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #d5cfc4;
+  border-radius: 6px;
+  background: var(--bg-calm-subtle);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.tile-btn[aria-pressed='true'] {
+  border-color: var(--electric-cobalt);
+  background: var(--electric-cobalt-soft);
+  color: var(--electric-cobalt);
+}
+
+.card-number-wrap {
+  position: relative;
+}
+
+.card-brand-pill {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #ece9e2;
+  color: var(--ink);
+}
+
+.bank-search-list {
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid #d5cfc4;
+  border-radius: 6px;
+  margin-top: 8px;
+}
+
+.bank-list-item {
+  width: 100%;
+  text-align: left;
+  min-height: 42px;
+  padding: 8px 12px;
+  background: #ffffff;
+  border: none;
+  border-bottom: 1px solid #efece6;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bank-list-item:last-child {
+  border-bottom: none;
+}
+
+.bank-list-item[aria-pressed='true'] {
+  background: var(--electric-cobalt-soft);
+  color: var(--electric-cobalt);
+  font-weight: 700;
+}
+
+.cod-box {
+  padding: 14px;
+  border-radius: 6px;
+  background: var(--bg-calm-subtle);
+  border: 1px solid #d5cfc4;
+  font-size: 14px;
+}
+
+.cod-box--blocked {
+  background: var(--warning-bg);
+  border-color: #f0c38e;
+  color: var(--warning-amber);
+}
