@@ -7,6 +7,7 @@ import { CardForm, type CardDraft } from '../components/PaymentMethods/CardForm'
 import { NetBankingForm } from '../components/PaymentMethods/NetBankingForm';
 import { UPIForm } from '../components/PaymentMethods/UPIForm';
 import { Button } from '../components/ui/Button';
+import { useBagHydrated, useCheckoutHydrated } from '../hooks/useHydration';
 import banksData from '../data/banks.json';
 import { maskCardSummary } from '../lib/cardBrand';
 import { formatDeliveryDate, generateOrderId, getEstimatedDeliveryDate } from '../lib/deliveryDate';
@@ -28,6 +29,8 @@ const banks = banksData as Bank[];
 const EMPTY_CARD: CardDraft = { number: '', expiry: '', cvv: '', name: '' };
 
 export default function Checkout() {
+  const bagHydrated = useBagHydrated();
+  const checkoutHydrated = useCheckoutHydrated();
   const navigate = useNavigate();
   const items = useBagStore((s) => s.items);
   const appliedCouponCode = useBagStore((s) => s.appliedCouponCode);
@@ -64,6 +67,13 @@ export default function Checkout() {
   const submittingRef = useRef(false);
 
   const resolvedItems = resolveBagItems(items);
+  if (!bagHydrated || !checkoutHydrated) {
+    return (
+      <div className="mono" style={{ padding: '48px 0', textAlign: 'center' }} aria-busy="true">
+        RESTORING SECURE CHECKOUT...
+      </div>
+    );
+  }
   if (resolvedItems.length === 0) {
     return <Navigate to="/bag" replace />;
   }

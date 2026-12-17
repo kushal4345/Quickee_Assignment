@@ -4,12 +4,14 @@ import { Printer, Rocket, ShoppingBag } from 'lucide-react';
 import { useEffect } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
+import { useCheckoutHydrated } from '../hooks/useHydration';
 import { formatINR } from '../lib/money';
 import { useBagStore } from '../store/bagStore';
 import { useCheckoutStore } from '../store/checkoutStore';
 import './Success.css';
 
 export default function Success() {
+  const checkoutHydrated = useCheckoutHydrated();
   const navigate = useNavigate();
   const lastOrder = useCheckoutStore((s) => s.lastOrder);
   const clearLastOrder = useCheckoutStore((s) => s.clearLastOrder);
@@ -29,6 +31,14 @@ export default function Success() {
       colors: ['#FF4D1C', '#0047FF', '#111111', '#F2EDE4'],
     });
   }, [lastOrder]);
+
+  if (!checkoutHydrated) {
+    return (
+      <div className="mono" style={{ padding: '48px 0', textAlign: 'center' }} aria-busy="true">
+        LOADING ORDER RECEIPT...
+      </div>
+    );
+  }
 
   if (!lastOrder) {
     return <Navigate to="/" replace />;

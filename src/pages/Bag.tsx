@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { BagItem } from '../components/BagItem';
 import { OrderSummary } from '../components/OrderSummary';
 import { Button } from '../components/ui/Button';
+import { useBagHydrated } from '../hooks/useHydration';
 import { formatINR } from '../lib/money';
 import { calculateTotals } from '../lib/pricing';
 import { findCouponByCode, resolveBagItems, useBagStore } from '../store/bagStore';
@@ -11,6 +12,7 @@ import { useWishlistStore } from '../store/wishlistStore';
 import './Bag.css';
 
 export default function Bag() {
+  const bagHydrated = useBagHydrated();
   const navigate = useNavigate();
   const items = useBagStore((s) => s.items);
   const appliedCouponCode = useBagStore((s) => s.appliedCouponCode);
@@ -25,6 +27,14 @@ export default function Bag() {
   const resolvedItems = resolveBagItems(items);
   const appliedCoupon = findCouponByCode(appliedCouponCode);
   const pricing = calculateTotals(resolvedItems, appliedCoupon);
+
+  if (!bagHydrated) {
+    return (
+      <div className="mono" style={{ padding: '48px 0', textAlign: 'center' }} aria-busy="true">
+        LOADING CARGO BAY...
+      </div>
+    );
+  }
 
   if (resolvedItems.length === 0) {
     return (
