@@ -2,8 +2,8 @@
 
 A neo-brutalist e-commerce flow (`Listing → Bag → Coupons → Checkout → Success`) selling certified salvaged space junk and mission memorabilia.
 
-- **Live Demo:** `<LIVE_URL>`
-- **Demo Video:** `<VIDEO_URL>`
+- **Live Demo:** https://quickeeassignment-orpin.vercel.app/
+- **Demo Video:** https://drive.google.com/file/d/1a0sapUkKxgbrLrqP4WwCAGHG3kNx9tJ2/view?usp=sharing
 
 ---
 
