@@ -66,11 +66,12 @@ export default function Checkout() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [paymentError, setPaymentError] = useState<string | null>(null);
   const submittingRef = useRef(false);
+  const orderPlacedRef = useRef(false);
 
   const resolvedItems = resolveBagItems(items);
 
   useEffect(() => {
-    if (bagHydrated && checkoutHydrated && resolvedItems.length === 0) {
+    if (bagHydrated && checkoutHydrated && resolvedItems.length === 0 && !orderPlacedRef.current) {
       useToastStore.getState().pushToast({
         message: 'Your cargo bay is empty. Add items before checking out.',
         tone: 'info',
@@ -82,6 +83,13 @@ export default function Checkout() {
     return (
       <div className="mono" style={{ padding: '48px 0', textAlign: 'center' }} aria-busy="true">
         RESTORING SECURE CHECKOUT...
+      </div>
+    );
+  }
+  if (orderPlacedRef.current) {
+    return (
+      <div className="mono" style={{ padding: '48px 0', textAlign: 'center' }} aria-busy="true">
+        CONFIRMING PAYLOAD...
       </div>
     );
   }
@@ -207,7 +215,8 @@ export default function Checkout() {
       couponCode: appliedCouponCode,
     };
 
-    // Clear raw card fields immediately before navigating
+    // Mark order placed BEFORE clearing bag so the empty-bag guard does not redirect to /bag
+    orderPlacedRef.current = true;
     setCardDraft(EMPTY_CARD);
     setLastOrder(order);
     clearBag();
