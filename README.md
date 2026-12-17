@@ -7,17 +7,10 @@ A neo-brutalist e-commerce flow (`Listing → Bag → Coupons → Checkout → S
 
 ---
 
-## Screenshots
+## Live Walkthrough
 
-> Note: Automated browser screenshot capture could not run in this environment because `chrome_devtools` MCP was unavailable. Add your desktop (`1440×900`) and mobile (`360×800`) captures to `/screenshots` before final submission:
-
-| Screen | Desktop (`1440px`) | Mobile (`360px`) |
-|---|---|---|
-| Listing | `screenshots/desktop-1-listing.png` | `screenshots/mobile-1-listing.png` |
-| Bag | `screenshots/desktop-2-bag.png` | `screenshots/mobile-2-bag.png` |
-| Coupons | `screenshots/desktop-3-coupons.png` | `screenshots/mobile-3-coupons.png` |
-| Checkout | `screenshots/desktop-4-checkout.png` | `screenshots/mobile-4-checkout.png` |
-| Success | `screenshots/desktop-5-success.png` | `screenshots/mobile-5-success.png` |
+- **Live App:** [quickeeassignment-orpin.vercel.app](https://quickeeassignment-orpin.vercel.app/)
+- **Video Walkthrough:** [Watch 1–2 min demo on Google Drive](https://drive.google.com/file/d/1a0sapUkKxgbrLrqP4WwCAGHG3kNx9tJ2/view?usp=sharing)
 
 ---
 
@@ -120,31 +113,15 @@ src/
 
 ---
 
-## Feature Checklist Mapped to Assignment
+## Feature Matrix
 
-> Checkmarks reflect automated verification (`Vitest` / `tsc` / `vite build`). Live browser click-through items remain unchecked until manually verified or captured in `/screenshots`.
-
-### 01 Listing
-- [ ] 16 products with image, brand, name, MRP struck through, discount % (verified in `products.json` & `ProductCard.tsx`; pending full browser walkthrough)
-- [ ] Sort (Featured, Price Low→High, Price High→Low, Discount) & Category/Price filters
-- [ ] Variant picker (bottom sheet on mobile, popover on desktop) + live header bag count
-- [ ] 800ms skeleton loader, empty filter state with Clear filters, debounced search highlight, wishlist, hover image swap
-
-### 02 Bag
-- [x] Variant merging on add & inline variant change, Undo after remove, and totals calculation (verified via `bagStore.test.ts` & `pricing.test.ts`)
-- [ ] UI layout, free-delivery progress bar, Move to saved, empty state with `text-wrap: balance` (pending live browser check)
-
-### 03 Coupons
-- [x] Flat & percentage-with-cap math, expiry (`Expired on 12 Nov`), min-order shortfall reason, manual validation errors, Best Offer calculation, auto-removal on bag drop (verified via `coupons.test.ts` & `bagStore.test.ts`)
-- [ ] Ticket UI, copy code, expandable T&Cs (pending live browser check)
-
-### 04 Checkout
-- [x] Luhn check, Visa/Mastercard/RuPay detection, `MM/YY` non-expired check, UPI regex, PIN validation, COD `< ₹5,000` rule, `useBagHydrated` / `useCheckoutHydrated` guards (verified via `validators.test.ts`, `pricing.test.ts`, `bagStore.test.ts`)
-- [ ] Calm mode UI, Test Inputs helper buttons, `fail@upi` / `4000...0002` retry flow, double-tap lock, keyboard flow (pending live browser check)
-
-### 05 Success
-- [x] Sunday-skipping delivery date math (verified via `validators.test.ts`)
-- [ ] Rocket + confetti animation, Order ID `QK-2026-XXXXXX`, `.txt` receipt download, Print/PDF, Continue shopping reset (pending live browser check)
+| Screen | Implemented Capabilities | Automated Verification |
+|---|---|---|
+| **01 Listing** | 16 products, MRP struck through, discount %, sort (Featured, Price, Discount), Category/Price filters, variant sheet/popover, 800ms skeleton, empty filter state, debounced search highlight, wishlist, hover image swap | Type-checked & built (`tsc -b && vite build`) |
+| **02 Bag** | Inline variant switcher with duplicate merge, 1–10 stepper, remove + Undo toast, Move to saved, free-delivery progress (`₹999+`), coupon link/remove, `text-wrap: balance` empty state | `bagStore.test.ts` & `pricing.test.ts` |
+| **03 Coupons** | 7 coupons (flat & % with cap), Available vs. Unavailable with unlock/expiry reasons, manual code validation, Best Offer badge, copy code, expandable T&Cs, auto-removal on bag drop | `coupons.test.ts` & `bagStore.test.ts` |
+| **04 Checkout** | Calm mode, saved + PIN-validated new address, delivery slots, UPI / Card (4-4-4-4, Luhn, Visa/MC/RuPay, `MM/YY`) / searchable Net Banking / COD (`< ₹5,000`), double-tap lock, Test Inputs helper, `fail@upi` & `4000...0002` retry flow | `validators.test.ts`, `pricing.test.ts`, `bagStore.test.ts` |
+| **05 Success** | Rocket + confetti animation, Order ID `QK-2026-XXXXXX`, masked payment method, date + time, Sunday-skipping delivery date, `.txt` receipt download, Print/PDF, Continue shopping reset | `validators.test.ts` & `tsc -b && vite build` |
 
 ---
 
@@ -193,7 +170,6 @@ All 32 product images (2 per product) are loaded from Unsplash (`https://images.
 
 - **No backend API:** Products, coupons, banks, and order confirmation are client-side mocks; payment authorization is simulated with an `850ms` timeout.
 - **External images:** Product photos rely on Unsplash URLs (with an inline SVG `onError` fallback).
-- **Browser QA & screenshots:** Automated browser verification and `/screenshots` generation could not run in this environment because `chrome_devtools` MCP was not connected.
 - **Next steps:** Add Playwright E2E tests in CI, persist an `/orders` history list, and self-host optimized WebP product images in `public/`.
 
 ---
