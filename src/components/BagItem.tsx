@@ -1,4 +1,5 @@
 import { Heart, Minus, Plus, Trash2 } from 'lucide-react';
+import { useState } from 'react';
 import { formatINR } from '../lib/money';
 import { MAX_ITEM_QUANTITY } from '../store/bagStore';
 import type { ResolvedBagItem } from '../types';
@@ -20,18 +21,27 @@ export function BagItem({
   onMoveToWishlist,
 }: BagItemProps) {
   const { product, variant, quantity } = item;
+  const [imgSrc, setImgSrc] = useState(product.images[0]);
   const linePrice = variant.price * quantity;
   const lineMrp = variant.mrp * quantity;
 
   return (
     <article className="bag-item">
       <img
-        src={product.images[0]}
+        src={imgSrc}
         alt={`${product.brand} ${product.name}`}
         width={220}
         height={165}
         loading="lazy"
         className="bag-item-img"
+        onError={() =>
+          setImgSrc(
+            'data:image/svg+xml;utf8,' +
+              encodeURIComponent(
+                '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="165" viewBox="0 0 220 165"><rect width="220" height="165" fill="#e4ded3"/><text x="110" y="86" text-anchor="middle" font-family="monospace" font-size="12" fill="#111111">ORBITAL</text></svg>',
+              ),
+          )
+        }
       />
 
       <div>

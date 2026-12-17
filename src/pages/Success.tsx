@@ -1,6 +1,6 @@
 import confetti from 'canvas-confetti';
 import { motion } from 'framer-motion';
-import { Printer, Rocket, ShoppingBag } from 'lucide-react';
+import { Download, Printer, Rocket, ShoppingBag } from 'lucide-react';
 import { useEffect } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
@@ -53,6 +53,37 @@ export default function Success() {
     clearBag();
     clearLastOrder();
     navigate('/');
+  };
+
+  const handleDownloadReceipt = () => {
+    const lines = [
+      'ORBITAL SALVAGE BY QUICKEEE — MISSION RECEIPT',
+      `Order ID: ${lastOrder.orderId}`,
+      `Confirmed: ${orderDate}`,
+      `Payment: ${lastOrder.methodSummary}`,
+      `Estimated Delivery: ${lastOrder.estimatedDelivery} (${lastOrder.deliverySlot})`,
+      `Ship To: ${lastOrder.address.fullName}, ${lastOrder.address.line1}, ${lastOrder.address.city}, ${lastOrder.address.state} - ${lastOrder.address.pinCode}`,
+      '',
+      'ITEMS:',
+      ...lastOrder.items.map(
+        (i) => `- ${i.name} (${i.variantLabel}) x${i.quantity}: ${formatINR(i.price * i.quantity)}`,
+      ),
+      '',
+      `Total MRP: ${formatINR(lastOrder.pricing.totalMRP)}`,
+      `Salvage Discount: -${formatINR(lastOrder.pricing.productDiscount)}`,
+      ...(lastOrder.pricing.couponDiscount > 0
+        ? [`Coupon (${lastOrder.couponCode}): -${formatINR(lastOrder.pricing.couponDiscount)}`]
+        : []),
+      `Delivery: ${lastOrder.pricing.deliveryFee === 0 ? 'FREE' : formatINR(lastOrder.pricing.deliveryFee)}`,
+      `Amount Paid: ${formatINR(lastOrder.pricing.amountPayable)}`,
+    ];
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${lastOrder.orderId}-receipt.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   return (
@@ -120,9 +151,13 @@ export default function Success() {
             <ShoppingBag size={16} aria-hidden="true" />
             <span>Continue shopping</span>
           </Button>
+          <Button variant="secondary" onClick={handleDownloadReceipt}>
+            <Download size={16} aria-hidden="true" />
+            <span>Download Receipt</span>
+          </Button>
           <Button variant="secondary" onClick={() => window.print()}>
             <Printer size={16} aria-hidden="true" />
-            <span>Print / Save Receipt</span>
+            <span>Print / PDF</span>
           </Button>
         </div>
       </div>
