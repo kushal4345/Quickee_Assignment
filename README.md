@@ -58,9 +58,41 @@ src/
 
 ## Mock Test Inputs
 
-- **Simulate UPI Failure:** Enter `fail@upi` in the UPI ID field to trigger a bank decline error with a **Retry** button that preserves form state.
-- **Simulate Card Failure:** Enter `4000 0000 0000 0002` (passes Luhn check, fails issuer auth) with any future `MM/YY` and 3-digit CVV.
-- **Valid Test Cards:** `4111 1111 1111 1111` (Visa), `5500 0000 0000 0004` (Mastercard), `6074 0000 0000 0005` (RuPay).
+- **Valid UPI:** `aarav@okaxis` (or click GPay / PhonePe / Paytm quick tiles)
+- **Simulate UPI Failure:** `fail@upi` (triggers a bank decline error with a **Retry** button that preserves form state)
+- **Simulate Card Failure:** `4000 0000 0000 0002` (passes Luhn check, fails issuer auth) with any future `MM/YY` and 3-digit CVV
+- **Valid Test Cards:** `4111 1111 1111 1111` (Visa), `5500 0000 0000 0004` (Mastercard), `6074 0000 0000 0005` (RuPay)
+
+## Deploy Steps (Vercel / Netlify)
+
+1. **Vercel (Recommended — `vercel.json` included):**
+   ```bash
+   npm run build
+   npx vercel --prod
+   ```
+   Or connect the GitHub repo (`kushal4345/Quickee_Assignment`) in the Vercel dashboard (Framework: **Vite**, Build Command: `npm run build`, Output Directory: `dist`). `vercel.json` handles SPA fallback rewrites for `/bag`, `/coupons`, `/checkout`, and `/success`.
+2. **Netlify:**
+   Build Command: `npm run build`, Publish Directory: `dist`, plus a `_redirects` rule `/* /index.html 200`.
+
+## Image Credits (Unsplash)
+
+All 32 product images (2 per item, rendered with grayscale + orange multiply + grain treatment, full colour on hover, and inline SVG `onError` fallback) are sourced from Unsplash:
+- `ORB-001` Solar Array Tile: `photo-1446776811953-b23d57bd21aa`, `photo-1451187580459-43490279c0fa`
+- `ORB-002` Flight-Patch Jacket: `photo-1551028719-00167b16eac5`, `photo-1591047139829-d91aecb6caea`
+- `ORB-003` Mission-Control Mug: `photo-1514228742587-6b1558fcca3d`, `photo-1577937927133-66ef06acdf18`
+- `ORB-004` Star-Chart Print: `photo-1462331940025-496dfbfc7564`, `photo-1419242902214-272b3f66ee7a`
+- `ORB-005` Iron Meteorite: `photo-1518709268805-4e9042af9f23`, `photo-1534447677768-be436bb09401`
+- `ORB-006` EVA Visor Lamp: `photo-1541873676-a18131494184`, `photo-1454789548928-9efd52dc4031`
+- `ORB-007` Telemetry Cap: `photo-1588850561407-ed78c282e89b`, `photo-1521369909029-2afed882baee`
+- `ORB-008` Toggle Switch Array: `photo-1518770660439-4636190af475`, `photo-1581091226825-a6a2a5aee158`
+- `ORB-009` Cryo Vacuum Flask: `photo-1602143407151-7111542de6e8`, `photo-1523362628745-0c100150b504`
+- `ORB-010` PSLV Risograph: `photo-1516849841032-87cbac4d88f7`, `photo-1517976487492-5750f3195933`
+- `ORB-011` Telemetry Hoodie: `photo-1556821840-3a63f95609a7`, `photo-1578768079052-aa76e52ff62e`
+- `ORB-012` Kapton Cube: `photo-1614728894747-a83421e2b9c9`, `photo-1614732414444-096e5f1122d5`
+- `ORB-013` Titanium Check Valve: `photo-1581092160607-ee22621dd758`, `photo-1537462715879-360eeb61a0ad`
+- `ORB-014` Utility Tote: `photo-1544816155-12df9643f363`, `photo-1597484661643-2f5fef640dd1`
+- `ORB-015` Mission Patch Set: `photo-1516339901601-2e1b62dc0c45`, `photo-1444703686981-a3abbc4d4fe3`
+- `ORB-016` Magnetic Tumbler: `photo-1517256064527-09c73fc73e38`, `photo-1544787219-7f47ccb76574`
 
 ## Known Limitations
 
