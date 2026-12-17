@@ -35,7 +35,7 @@ export function Header() {
             </span>
           ) : (
             <>
-              <Link to="/coupons" className="header-nav-link hide-xs" title="Mission Coupons">
+              <Link to="/coupons" className="header-nav-link header-coupons-link" title="Mission Coupons">
                 <TicketPercent size={16} aria-hidden="true" />
                 <span>COUPONS</span>
               </Link>

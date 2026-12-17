@@ -157,8 +157,15 @@
   display: none;
 }
 
+.header-coupons-link {
+  display: none;
+}
+
 @media (min-width: 640px) {
   .hide-xs {
     display: inline;
+  }
+  .header-coupons-link {
+    display: inline-flex;
   }
 }
