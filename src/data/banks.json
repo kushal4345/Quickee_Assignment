@@ -1,0 +1,16 @@
+[
+  { "id": "hdfc", "name": "HDFC Bank", "shortCode": "HDFC", "popular": true },
+  { "id": "icici", "name": "ICICI Bank", "shortCode": "ICICI", "popular": true },
+  { "id": "sbi", "name": "State Bank of India", "shortCode": "SBI", "popular": true },
+  { "id": "axis", "name": "Axis Bank", "shortCode": "AXIS", "popular": true },
+  { "id": "kotak", "name": "Kotak Mahindra Bank", "shortCode": "KOTAK", "popular": true },
+  { "id": "yes", "name": "Yes Bank", "shortCode": "YES", "popular": true },
+  { "id": "bob", "name": "Bank of Baroda", "shortCode": "BOB", "popular": false },
+  { "id": "pnb", "name": "Punjab National Bank", "shortCode": "PNB", "popular": false },
+  { "id": "idfc", "name": "IDFC FIRST Bank", "shortCode": "IDFC", "popular": false },
+  { "id": "indusind", "name": "IndusInd Bank", "shortCode": "INDUS", "popular": false },
+  { "id": "federal", "name": "Federal Bank", "shortCode": "FED", "popular": false },
+  { "id": "canara", "name": "Canara Bank", "shortCode": "CANARA", "popular": false },
+  { "id": "union", "name": "Union Bank of India", "shortCode": "UBI", "popular": false },
+  { "id": "rbl", "name": "RBL Bank", "shortCode": "RBL", "popular": false }
+]

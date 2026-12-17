@@ -1,0 +1,98 @@
+[
+  {
+    "code": "ORBIT200",
+    "title": "Flat ₹200 Off Orbital Cargo",
+    "description": "Save ₹200 instantly on orders of ₹999 or more.",
+    "type": "flat",
+    "value": 200,
+    "minOrder": 999,
+    "expiryDate": "2027-06-30",
+    "terms": [
+      "Valid on all certified salvage items.",
+      "Minimum order subtotal of ₹999 required after product discounts.",
+      "Cannot be combined with another promo code."
+    ]
+  },
+  {
+    "code": "LAUNCH15",
+    "title": "15% Off (Up to ₹300)",
+    "description": "Get 15% off up to ₹300 on orders above ₹799.",
+    "type": "percentage",
+    "value": 15,
+    "maxDiscount": 300,
+    "minOrder": 799,
+    "expiryDate": "2027-03-31",
+    "terms": [
+      "Discount capped at ₹300 per order.",
+      "Minimum order subtotal of ₹799 required.",
+      "Applicable once per checkout."
+    ]
+  },
+  {
+    "code": "SALVAGE500",
+    "title": "Flat ₹500 Off Heavy Payload",
+    "description": "Flat ₹500 off when your cargo subtotal hits ₹2,499.",
+    "type": "flat",
+    "value": 500,
+    "minOrder": 2499,
+    "expiryDate": "2027-08-15",
+    "terms": [
+      "Valid on orders with subtotal ₹2,499 or above.",
+      "Includes Hardware, Apparel, and Desk Pieces.",
+      "If items are removed and subtotal drops below ₹2,499, coupon auto-detaches."
+    ]
+  },
+  {
+    "code": "REENTRY10",
+    "title": "10% Off (Up to ₹250)",
+    "description": "10% off up to ₹250 on any order from ₹500.",
+    "type": "percentage",
+    "value": 10,
+    "maxDiscount": 250,
+    "minOrder": 500,
+    "expiryDate": "2027-05-01",
+    "terms": [
+      "10% discount up to ₹250.",
+      "Minimum order subtotal of ₹500."
+    ]
+  },
+  {
+    "code": "CARGO100",
+    "title": "Flat ₹100 Off No Minimum",
+    "description": "Instant ₹100 off on any payload, no minimum order.",
+    "type": "flat",
+    "value": 100,
+    "minOrder": 0,
+    "expiryDate": "2027-12-31",
+    "terms": [
+      "No minimum order value.",
+      "Discount cannot exceed order subtotal."
+    ]
+  },
+  {
+    "code": "APOLLO400",
+    "title": "Flat ₹400 Off Mission Gear",
+    "description": "Save ₹400 on orders of ₹1,799 or more.",
+    "type": "flat",
+    "value": 400,
+    "minOrder": 1799,
+    "expiryDate": "2027-04-30",
+    "terms": [
+      "Minimum order subtotal ₹1,799.",
+      "Single use per order."
+    ]
+  },
+  {
+    "code": "SKYLAB24",
+    "title": "Flat ₹350 Off Retro Archive",
+    "description": "Legacy mission code — expired archive promotion.",
+    "type": "flat",
+    "value": 350,
+    "minOrder": 1200,
+    "expiryDate": "2026-11-12",
+    "terms": [
+      "Expired on 12 Nov 2026.",
+      "Kept in archive for mission telemetry verification."
+    ]
+  }
+]

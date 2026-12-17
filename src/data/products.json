@@ -1,0 +1,275 @@
+[
+  {
+    "id": "sat-panel-01",
+    "serial": "ORB-001",
+    "brand": "ISRO-SURPLUS",
+    "name": "Decommissioned Solar Array Tile",
+    "category": "Hardware",
+    "missionTag": "LEO-7 / 2019",
+    "description": "Photovoltaic honeycomb segment recovered from ground-test assembly. Mounted on anodized aluminum with engraved serial plate.",
+    "images": [
+      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": [
+      { "id": "sat-panel-01-s", "label": "15cm Desk Tile", "sku": "ORB-001-S", "price": 1899, "mrp": 2999, "stock": 6 },
+      { "id": "sat-panel-01-l", "label": "30cm Wall Mount", "sku": "ORB-001-L", "price": 3499, "mrp": 4999, "stock": 3 }
+    ]
+  },
+  {
+    "id": "jacket-02",
+    "serial": "ORB-002",
+    "brand": "VOSTOK SUPPLY",
+    "name": "Flight-Patch Bomber Jacket",
+    "category": "Apparel",
+    "missionTag": "CREW-04",
+    "description": "Heavyweight ripstop nylon flight jacket with woven mission telemetry patches and internal checklist pocket.",
+    "images": [
+      "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": [
+      { "id": "jacket-02-m", "label": "Size M / Signal Orange", "sku": "ORB-002-M", "price": 3999, "mrp": 5999, "stock": 5 },
+      { "id": "jacket-02-l", "label": "Size L / Signal Orange", "sku": "ORB-002-L", "price": 3999, "mrp": 5999, "stock": 4 },
+      { "id": "jacket-02-xl", "label": "Size XL / Obsidian", "sku": "ORB-002-XL", "price": 4299, "mrp": 6499, "stock": 2 }
+    ]
+  },
+  {
+    "id": "mug-03",
+    "serial": "ORB-003",
+    "brand": "HOUSTON LABS",
+    "name": "Mission-Control Enamel Mug",
+    "category": "Drinkware",
+    "missionTag": "SHIFT-A",
+    "description": "Double-fired speckled steel mug built for midnight launch holds. Dishwasher safe with high-contrast telemetry dial.",
+    "images": [
+      "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1577937927133-66ef06acdf18?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": [
+      { "id": "mug-03-350", "label": "350ml / Paper White", "sku": "ORB-003-W", "price": 499, "mrp": 799, "stock": 14 },
+      { "id": "mug-03-500", "label": "500ml / Cobalt Rim", "sku": "ORB-003-C", "price": 649, "mrp": 999, "stock": 9 }
+    ]
+  },
+  {
+    "id": "chart-04",
+    "serial": "ORB-004",
+    "brand": "KEPLER PRESS",
+    "name": "1974 Star-Chart Archival Print",
+    "category": "Prints",
+    "missionTag": "EPOCH-J2000",
+    "description": "Screen-printed on 300gsm cotton rag paper with metallic copper orbital trajectories and declination grid.",
+    "images": [
+      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": [
+      { "id": "chart-04-a3", "label": "A3 Unframed", "sku": "ORB-004-A3", "price": 799, "mrp": 1299, "stock": 12 },
+      { "id": "chart-04-a2", "label": "A2 Framed Black", "sku": "ORB-004-A2", "price": 1699, "mrp": 2499, "stock": 5 }
+    ]
+  },
+  {
+    "id": "meteorite-05",
+    "serial": "ORB-005",
+    "brand": "ATACAMA VAULT",
+    "name": "Campo Iron Meteorite Desk Piece",
+    "category": "Desk Pieces",
+    "missionTag": "FE-NI-92",
+    "description": "Authentic iron-nickel meteorite fragment seated in a machined brass cradle with certificate of cosmic provenance.",
+    "images": [
+      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": [
+      { "id": "meteorite-05-40", "label": "40g Specimen", "sku": "ORB-005-40", "price": 2499, "mrp": 3999, "stock": 4 },
+      { "id": "meteorite-05-90", "label": "90g Specimen", "sku": "ORB-005-90", "price": 5299, "mrp": 7499, "stock": 2 }
+    ]
+  },
+  {
+    "id": "helmet-06",
+    "serial": "ORB-006",
+    "brand": "AERO-SPEC",
+    "name": "Retro EVA Visor Desk Lamp",
+    "category": "Desk Pieces",
+    "missionTag": "EVA-11",
+    "description": "1:3 scale polycarbonate pressure-helmet replica with warm 2700K LED diffuser and toggle switch.",
+    "images": [
+      "https://images.unsplash.com/photo-1541873676-a18131494184?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": [
+      { "id": "helmet-06-gold", "label": "Gold Visor", "sku": "ORB-006-G", "price": 2899, "mrp": 4499, "stock": 5 },
+      { "id": "helmet-06-clear", "label": "Clear Visor", "sku": "ORB-006-C", "price": 2699, "mrp": 4199, "stock": 6 }
+    ]
+  },
+  {
+    "id": "cap-07",
+    "serial": "ORB-007",
+    "brand": "SHAR-RANGE",
+    "name": "Launch-Pad Telemetry Cap",
+    "category": "Apparel",
+    "missionTag": "PAD-02",
+    "description": "Washed cotton 6-panel cap with chain-stitched coordinates and brushed brass buckle strap.",
+    "images": [
+      "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": [
+      { "id": "cap-07-blk", "label": "One Size / Charcoal", "sku": "ORB-007-B", "price": 699, "mrp": 1199, "stock": 11 },
+      { "id": "cap-07-org", "label": "One Size / Signal Orange", "sku": "ORB-007-O", "price": 699, "mrp": 1199, "stock": 8 }
+    ]
+  },
+  {
+    "id": "switch-08",
+    "serial": "ORB-008",
+    "brand": "DELTAV SYSTEMS",
+    "name": "Salvaged Toggle Switch Array",
+    "category": "Hardware",
+    "missionTag": "GNC-BUS",
+    "description": "Three guarded aerospace toggle switches mounted in a solid walnut & steel fidget block. Tactile click guaranteed.",
+    "images": [
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": [
+      { "id": "switch-08-3", "label": "3-Switch Guarded", "sku": "ORB-008-3", "price": 1299, "mrp": 1999, "stock": 7 },
+      { "id": "switch-08-5", "label": "5-Switch Console", "sku": "ORB-008-5", "price": 1999, "mrp": 2999, "stock": 4 }
+    ]
+  },
+  {
+    "id": "thermos-09",
+    "serial": "ORB-009",
+    "brand": "ZERO-G GEAR",
+    "name": "Cryo-Grade Vacuum Flask",
+    "category": "Drinkware",
+    "missionTag": "LH2-TANK",
+    "description": "750ml double-walled stainless flask rated for 24-hour thermal hold, laser-etched with propellant fill gauge.",
+    "images": [
+      "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": [
+      { "id": "thermos-09-750", "label": "750ml / Brushed Steel", "sku": "ORB-009-S", "price": 1149, "mrp": 1699, "stock": 10 },
+      { "id": "thermos-09-1000", "label": "1000ml / Matte Black", "sku": "ORB-009-B", "price": 1399, "mrp": 1999, "stock": 6 }
+    ]
+  },
+  {
+    "id": "poster-10",
+    "serial": "ORB-010",
+    "brand": "BENGALURU PRESS",
+    "name": "PSLV Stage-Separation Risograph",
+    "category": "Prints",
+    "missionTag": "C-57 / RISO",
+    "description": "Two-color soy-ink risograph poster (Fluorescent Orange & Cobalt) celebrating polar orbital insertion.",
+    "images": [
+      "https://images.unsplash.com/photo-1516849841032-87cbac4d88f7?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": [
+      { "id": "poster-10-a3", "label": "A3 / 240gsm Uncoated", "sku": "ORB-010-A3", "price": 599, "mrp": 999, "stock": 15 },
+      { "id": "poster-10-a2", "label": "A2 / Signed Edition", "sku": "ORB-010-A2", "price": 1199, "mrp": 1899, "stock": 5 }
+    ]
+  },
+  {
+    "id": "hoodie-11",
+    "serial": "ORB-011",
+    "brand": "ORBITAL WORKWEAR",
+    "name": "Heavyweight Telemetry Hoodie",
+    "category": "Apparel",
+    "missionTag": "GND-CREW",
+    "description": "480gsm French terry hoodie with back schematic print and reflective sleeve callout.",
+    "images": [
+      "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": [
+      { "id": "hoodie-11-m", "label": "Size M / Off-White", "sku": "ORB-011-M", "price": 2299, "mrp": 3499, "stock": 7 },
+      { "id": "hoodie-11-l", "label": "Size L / Off-White", "sku": "ORB-011-L", "price": 2299, "mrp": 3499, "stock": 6 }
+    ]
+  },
+  {
+    "id": "kapton-12",
+    "serial": "ORB-012",
+    "brand": "THERMAL FOIL CO.",
+    "name": "Gold Kapton Insulation Cube",
+    "category": "Desk Pieces",
+    "missionTag": "MLI-7 LAYER",
+    "description": "Authentic multi-layer polyimide thermal blanket suspended inside crystal-clear optical acrylic.",
+    "images": [
+      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": [
+      { "id": "kapton-12-60", "label": "60mm Cube", "sku": "ORB-012-60", "price": 1499, "mrp": 2199, "stock": 8 },
+      { "id": "kapton-12-90", "label": "90mm Cube", "sku": "ORB-012-90", "price": 2399, "mrp": 3499, "stock": 4 }
+    ]
+  },
+  {
+    "id": "valve-13",
+    "serial": "ORB-013",
+    "brand": "PROPULSION SURPLUS",
+    "name": "Titanium Oxidizer Check Valve",
+    "category": "Hardware",
+    "missionTag": "LOX-LINE",
+    "description": "Ultrasonically cleaned decommissioned titanium check valve. Heavy industrial paperweight with laser-etched flow arrow.",
+    "images": [
+      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": [
+      { "id": "valve-13-std", "label": "Raw Titanium", "sku": "ORB-013-T", "price": 4699, "mrp": 6999, "stock": 2 },
+      { "id": "valve-13-base", "label": "With Slate Base", "sku": "ORB-013-B", "price": 5499, "mrp": 7999, "stock": 1 }
+    ]
+  },
+  {
+    "id": "tote-14",
+    "serial": "ORB-014",
+    "brand": "ORBITAL WORKWEAR",
+    "name": "Parachute-Cord Utility Tote",
+    "category": "Apparel",
+    "missionTag": "CARGO-09",
+    "description": "16oz waxed canvas carryall reinforced with mil-spec paracord handles and stencil cargo manifest.",
+    "images": [
+      "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1597484661643-2f5fef640dd1?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": [
+      { "id": "tote-14-nat", "label": "Natural Canvas", "sku": "ORB-014-N", "price": 899, "mrp": 1499, "stock": 13 },
+      { "id": "tote-14-cbt", "label": "Cobalt Stencil", "sku": "ORB-014-C", "price": 949, "mrp": 1599, "stock": 7 }
+    ]
+  },
+  {
+    "id": "patch-15",
+    "serial": "ORB-015",
+    "brand": "VOSTOK SUPPLY",
+    "name": "Mission Patch Collector Set (5x)",
+    "category": "Prints",
+    "missionTag": "STS-ARCHIVE",
+    "description": "Five merrowed-edge iron-on embroidered patches from historic orbital salvage operations.",
+    "images": [
+      "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": [
+      { "id": "patch-15-v1", "label": "Vol. 1: Low Earth Orbit", "sku": "ORB-015-1", "price": 449, "mrp": 799, "stock": 20 },
+      { "id": "patch-15-v2", "label": "Vol. 2: Deep Space", "sku": "ORB-015-2", "price": 499, "mrp": 899, "stock": 12 }
+    ]
+  },
+  {
+    "id": "tumbler-16",
+    "serial": "ORB-016",
+    "brand": "HOUSTON LABS",
+    "name": "Zero-G Magnetic Coffee Tumbler",
+    "category": "Drinkware",
+    "missionTag": "MAG-LOCK",
+    "description": "Weighted neodymium-base insulated tumbler that snaps onto steel consoles without tipping.",
+    "images": [
+      "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": [
+      { "id": "tumbler-16-blk", "label": "300ml / Matte Ink", "sku": "ORB-016-B", "price": 999, "mrp": 1499, "stock": 9 },
+      { "id": "tumbler-16-org", "label": "300ml / Signal Orange", "sku": "ORB-016-O", "price": 1049, "mrp": 1599, "stock": 5 }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "addr-blr-01",
+    "label": "HQ / Indiranagar",
+    "fullName": "Aarav Menon",
+    "phone": "9845012345",
+    "line1": "42, 100 Feet Road, HAL 2nd Stage, Indiranagar",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "pinCode": "560038"
+  },
+  {
+    "id": "addr-bom-02",
+    "label": "Studio / Bandra",
+    "fullName": "Aarav Menon",
+    "phone": "9845012345",
+    "line1": "14B, Chapel Road, Ranwar, Bandra West",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "pinCode": "400050"
+  }
+]
