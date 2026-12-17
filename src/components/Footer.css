@@ -1,0 +1,31 @@
+.site-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  background: var(--ink);
+  color: var(--bg-paper);
+  border-top: 2px solid var(--ink);
+  padding: 10px var(--space-4);
+  font-size: 13px;
+}
+
+.footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footer-credit {
+  font-weight: 600;
+}
+
+.footer-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #c8c2b7;
+  letter-spacing: 0.04em;
+}
