@@ -1,0 +1,72 @@
+.variant-picker-desc {
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin-bottom: var(--space-4);
+}
+
+.variant-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: var(--space-4);
+}
+
+.variant-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: var(--border-ink);
+  background: var(--bg-paper);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 120ms ease;
+}
+
+.variant-option[aria-checked='true'] {
+  background: var(--ink);
+  color: var(--bg-paper);
+  box-shadow: 3px 3px 0 var(--signal-orange);
+}
+
+.variant-option-label {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.variant-option-sku {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.78;
+}
+
+.variant-option-price {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.desktop-popover-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.35);
+  z-index: var(--z-sheet-backdrop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.desktop-popover-panel {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg-surface);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-hard-lg);
+  padding: var(--space-5);
+  z-index: var(--z-popover);
+}
