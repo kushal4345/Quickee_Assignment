@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { formatINR } from '../../lib/money';
 
 interface AnimatedNumberProps {
@@ -9,18 +9,21 @@ interface AnimatedNumberProps {
 /** Smoothly rolls integer INR totals when values change, respecting reduced-motion. */
 export function AnimatedNumber({ value, className = '' }: AnimatedNumberProps) {
   const [displayValue, setDisplayValue] = useState(value);
+  const prevValueRef = useRef(value);
 
   useEffect(() => {
+    const start = prevValueRef.current;
+    prevValueRef.current = value;
+
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-    if (prefersReduced || displayValue === value) {
+    if (prefersReduced || start === value) {
       setDisplayValue(value);
       return;
     }
 
-    const start = displayValue;
     const diff = value - start;
     const duration = 260;
     const startTime = performance.now();
