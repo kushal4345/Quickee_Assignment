@@ -20,8 +20,9 @@ describe('cardBrand', () => {
 });
 
 describe('validators', () => {
-  it('checks Luhn checksum including mock fail card 4000000000000002', () => {
+  it('checks Luhn checksum including mock fail card 4000000000000002 and valid 4242', () => {
     expect(isValidLuhn('4111 1111 1111 1111')).toBe(true);
+    expect(isValidLuhn('4242 4242 4242 4242')).toBe(true);
     expect(isValidLuhn('4000 0000 0000 0002')).toBe(true);
     expect(isValidLuhn('4111 1111 1111 1112')).toBe(false);
   });

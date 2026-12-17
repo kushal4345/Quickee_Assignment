@@ -8,6 +8,7 @@ import { useCheckoutHydrated } from '../hooks/useHydration';
 import { formatINR } from '../lib/money';
 import { useBagStore } from '../store/bagStore';
 import { useCheckoutStore } from '../store/checkoutStore';
+import { useToastStore } from '../store/toastStore';
 import './Success.css';
 
 export default function Success() {
@@ -31,6 +32,15 @@ export default function Success() {
       colors: ['#FF4D1C', '#0047FF', '#111111', '#F2EDE4'],
     });
   }, [lastOrder]);
+
+  useEffect(() => {
+    if (checkoutHydrated && !lastOrder) {
+      useToastStore.getState().pushToast({
+        message: 'No recent order found. Start from the salvage manifest.',
+        tone: 'info',
+      });
+    }
+  }, [checkoutHydrated, lastOrder]);
 
   if (!checkoutHydrated) {
     return (

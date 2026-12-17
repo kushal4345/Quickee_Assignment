@@ -15,8 +15,8 @@
 
 .calm-banner {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  gap: 8px;
   padding: 12px 16px;
   background: var(--electric-cobalt-soft);
   border: 1px solid rgba(0, 71, 255, 0.25);
@@ -25,6 +25,42 @@
   font-size: 13px;
   font-weight: 600;
   margin-bottom: var(--space-5);
+}
+
+.calm-banner-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.test-inputs-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(0, 71, 255, 0.25);
+  font-size: 12px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.test-fill-btn {
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 71, 255, 0.4);
+  background: #ffffff;
+  color: var(--electric-cobalt);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.test-fill-btn:hover {
+  background: var(--electric-cobalt);
+  color: #ffffff;
 }
 
 .calm-card {

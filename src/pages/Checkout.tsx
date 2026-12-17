@@ -1,5 +1,5 @@
 import { AlertCircle, ArrowLeft, Lock, Plus, ShieldCheck } from 'lucide-react';
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { OrderSummary } from '../components/OrderSummary';
 import { CODPanel } from '../components/PaymentMethods/CODPanel';
@@ -22,6 +22,7 @@ import {
 } from '../lib/validators';
 import { findCouponByCode, resolveBagItems, useBagStore } from '../store/bagStore';
 import { DELIVERY_SLOTS, useCheckoutStore } from '../store/checkoutStore';
+import { useToastStore } from '../store/toastStore';
 import type { Bank, OrderRecord, PaymentMethodType } from '../types';
 import './Checkout.css';
 
@@ -67,6 +68,16 @@ export default function Checkout() {
   const submittingRef = useRef(false);
 
   const resolvedItems = resolveBagItems(items);
+
+  useEffect(() => {
+    if (bagHydrated && checkoutHydrated && resolvedItems.length === 0) {
+      useToastStore.getState().pushToast({
+        message: 'Your cargo bay is empty. Add items before checking out.',
+        tone: 'info',
+      });
+    }
+  }, [bagHydrated, checkoutHydrated, resolvedItems.length]);
+
   if (!bagHydrated || !checkoutHydrated) {
     return (
       <div className="mono" style={{ padding: '48px 0', textAlign: 'center' }} aria-busy="true">
@@ -221,8 +232,74 @@ export default function Checkout() {
       </div>
 
       <div className="calm-banner" role="note">
-        <ShieldCheck size={18} aria-hidden="true" />
-        <span>Test mode, no real payment. Card numbers are masked and never persisted.</span>
+        <div className="calm-banner-row">
+          <ShieldCheck size={18} aria-hidden="true" />
+          <span>Test mode, no real payment. Card numbers are masked and never persisted.</span>
+        </div>
+        <div className="test-inputs-panel">
+          <span>
+            <strong>Test inputs:</strong> UPI (<span className="mono">fail@upi</span> fails,{' '}
+            <span className="mono">kushal@okaxis</span> succeeds)
+          </span>
+          <button
+            type="button"
+            className="test-fill-btn"
+            onClick={() => {
+              selectMethod('upi');
+              setUpiId('fail@upi');
+              setPaymentError(null);
+            }}
+          >
+            Fill fail@upi
+          </button>
+          <button
+            type="button"
+            className="test-fill-btn"
+            onClick={() => {
+              selectMethod('upi');
+              setUpiId('kushal@okaxis');
+              setPaymentError(null);
+            }}
+          >
+            Fill kushal@okaxis
+          </button>
+          <span>
+            • Card (<span className="mono">4000 0000 0000 0002</span> fails,{' '}
+            <span className="mono">4242 4242 4242 4242</span> succeeds)
+          </span>
+          <button
+            type="button"
+            className="test-fill-btn"
+            onClick={() => {
+              selectMethod('card');
+              setCardDraft({
+                number: '4000 0000 0000 0002',
+                expiry: '12/30',
+                cvv: '123',
+                name: 'Kushal',
+              });
+              setPaymentError(null);
+            }}
+          >
+            Fill fail card
+          </button>
+          <button
+            type="button"
+            className="test-fill-btn"
+            onClick={() => {
+              selectMethod('card');
+              setCardDraft({
+                number: '4242 4242 4242 4242',
+                expiry: '12/30',
+                cvv: '123',
+                name: 'Kushal',
+              });
+              setPaymentError(null);
+            }}
+          >
+            Fill valid card
+          </button>
+        </div>
       </div>
 
       <div className="checkout-layout">
