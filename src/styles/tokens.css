@@ -1,0 +1,61 @@
+:root {
+  /* Core Palette: NASA mission-control manual meets Indian street poster */
+  --bg-paper: #f2ede4;
+  --bg-surface: #faf7f2;
+  --bg-calm: #ffffff;
+  --bg-calm-subtle: #f7f7f5;
+
+  --ink: #111111;
+  --ink-muted: #4a4742;
+  --ink-subtle: #6e6962;
+
+  --signal-orange: #ff4d1c;
+  --signal-orange-hover: #e03e11;
+  --electric-cobalt: #0047ff;
+  --electric-cobalt-soft: rgba(0, 71, 255, 0.08);
+  --success-green: #0e7c47;
+  --success-bg: #e7f6ee;
+  --danger-red: #c91d1d;
+  --danger-bg: #fdecec;
+  --warning-amber: #a85500;
+  --warning-bg: #fff4e5;
+
+  /* Borders & Hard Offset Shadows */
+  --border-width: 2px;
+  --border-ink: var(--border-width) solid var(--ink);
+  --border-calm: 1px solid #d8d3ca;
+  --shadow-hard: 4px 4px 0 var(--ink);
+  --shadow-hard-lg: 6px 6px 0 var(--ink);
+  --shadow-hard-sm: 2px 2px 0 var(--ink);
+  --shadow-calm: 0 2px 8px rgba(17, 17, 17, 0.06);
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii */
+  --radius-editorial: 2px;
+  --radius-calm: 8px;
+  --radius-pill: 999px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Z-Index */
+  --z-header: 40;
+  --z-sticky-bar: 45;
+  --z-popover: 60;
+  --z-sheet-backdrop: 80;
+  --z-sheet: 85;
+  --z-toast: 100;
+  --z-fly: 110;
+}
