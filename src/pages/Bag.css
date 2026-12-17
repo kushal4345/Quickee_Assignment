@@ -73,3 +73,7 @@
   padding: var(--space-8);
   text-align: center;
 }
+
+.empty-bag-card h1 {
+  text-wrap: balance;
+}

@@ -44,12 +44,12 @@ body {
   width: 100%;
   max-width: 1320px;
   margin: 0 auto;
-  padding: var(--space-4) var(--space-4) var(--space-12);
+  padding: var(--space-4) var(--space-4) 88px;
 }
 
 @media (min-width: 768px) {
   .app-main {
-    padding: var(--space-6) var(--space-6) var(--space-12);
+    padding: var(--space-5) var(--space-6) 88px;
   }
 }
 

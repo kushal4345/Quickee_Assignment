@@ -97,13 +97,16 @@
 .header-nav-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
   min-height: 44px;
   padding: 0 12px;
   text-decoration: none;
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
+  line-height: 1;
   border: var(--border-ink);
   background: var(--bg-surface);
   box-shadow: var(--shadow-hard-sm);
@@ -116,13 +119,16 @@
 .header-bag-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  height: 44px;
   min-height: 44px;
   padding: 0 14px;
   text-decoration: none;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 14px;
+  line-height: 1;
   background: var(--signal-orange);
   color: #ffffff;
   border: var(--border-ink);
