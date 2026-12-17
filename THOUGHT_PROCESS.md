@@ -1,21 +1,33 @@
 # THOUGHT_PROCESS.md — ORBITAL SALVAGE by Quickeee
 
-## 1. Design Direction & Mode Shift
-I wanted the storefront to feel unmistakably hand-crafted rather than like a generic SaaS template or AI dashboard. Pairing *"NASA mission-control manual"* (serial numbers, telemetry readouts, 12-column blueprint grid, monospace figures) with *"Indian street poster"* (warm newsprint `#F2EDE4`, heavy 2px ink borders, hard offset shadows, angled `-42%` rubber stamps in signal orange `#FF4D1C`) gave the catalog and bag a strong, tactile identity.
+## Design Direction
+I wanted **ORBITAL SALVAGE** to feel like a physical artifact rather than a generic SaaS storefront or AI dashboard. Pairing *"NASA mission-control manual"* (serial codes, telemetry readouts, a subtle 12-column blueprint grid, monospace numbers) with *"Indian street poster"* (warm newsprint `#F2EDE4`, 2px ink-black borders, hard offset shadows, angled `-42%` signal-orange stamps) gave the catalog, bag, and coupons a distinct editorial voice. I paired `Bricolage Grotesque` for punchy headings with `DM Sans` for body copy and `JetBrains Mono` for Indian Rupee totals and codes.
 
-At the same time, high-contrast brutalism can create anxiety when someone is typing a 16-digit card number. So `/checkout` intentionally drops the heavy offset shadows and rotated stamps in favor of a calm white surface, hairline borders, cobalt focus states, and clear security cues (`Test mode, no real payment`).
+At the same time, high-contrast brutalism creates friction when someone is entering a 16-digit card number or UPI ID. That is why `/checkout` deliberately shifts into a calmer mode: white cards, hairline borders, cobalt focus cues, and a clear `"Test mode, no real payment"` banner. Motion stays purposeful—card hover colour-reveal, a fly-to-bag pill, bag count bounce, and rocket/confetti on success—all gated behind `prefers-reduced-motion`.
 
-## 2. Key Architectural Decisions
-- **One Pure Pricing Engine (`calculateTotals`):** Every screen—Bag, Coupons, Checkout, and Success—reads from the exact same pure function in `src/lib/pricing.ts`. All prices are integer rupees to avoid `0.1 + 0.2` floating-point drift.
-- **Free Delivery Threshold Evaluated After Coupon:** I chose to check `subtotal - couponDiscount >= 999` rather than before coupon discount. It is slightly stricter, easy to explain, and prevents a ₹1,000 order with a ₹500 coupon from silently getting free shipping when the actual payable cargo is ₹500.
-- **Coupon Auto-Revalidation Inside `bagStore`:** Instead of letting components remember to check coupon validity, `bagStore` runs `revalidateCoupon()` inside every mutation (`addItem`, `updateQuantity`, `changeVariant`, `removeItem`, `undoRemove`). If a user drops below a coupon's `minOrder`, it detaches immediately and pushes an `aria-live` toast explaining why.
-- **No Card Data Persistence:** `checkoutStore` persists addresses, selected method, delivery slot, and `lastOrder` (with only masked `Visa •••• 4242`), while raw card numbers, expiry, and CVV stay in local React state inside `Checkout.tsx` and are cleared right before navigation.
+## Key Decisions
+- **Single pure `calculateTotals` (`src/lib/pricing.ts`):** Every screen computes totals from one pure function so Bag, Coupons, Checkout, and Success can never disagree.
+- **Integer rupees everywhere:** Avoiding floats prevents `0.1 + 0.2` rounding drift, and `Intl.NumberFormat('en-IN')` in `src/lib/money.ts` keeps Indian grouping consistent.
+- **Zustand `persist` + hydration guard (`src/hooks/useHydration.ts`):** Waiting on `persist.hasHydrated()` / `onFinishHydration()` stops `/checkout` and `/success` from redirecting while `localStorage` is still rehydrating.
+- **Coupon revalidation inside `bagStore.ts`:** Running `revalidateCoupon()` on every add, quantity change, variant merge, remove, and undo guarantees stale coupons detach automatically with an explanatory toast.
+- **Deterministic mock failure paths (`fail@upi`, `4000 0000 0000 0002`):** Making failures reproducible with a **Retry** button lets reviewers test error recovery without breaking form state.
+- **Strict `data / lib / store / components / pages` separation:** Keeps pricing and validation unit-testable in Vitest without mounting React components.
 
-## 3. Trade-offs
-- **Plain CSS with Tokens vs. Tailwind:** Writing component-scoped CSS files with CSS custom properties took slightly more boilerplate than utility classes, but it made the editorial/calm mode switch and `@media print` receipt stylesheet clean and predictable.
-- **Client-Side Catalog & Simulated Latency:** An 800ms skeleton loader on Listing mimics a real network fetch without needing a mock server, keeping deployment zero-config on Vercel.
+## Trade-offs
+- **Free delivery evaluated after coupon:** Checking `subtotal - couponDiscount >= 999` is stricter than checking pre-coupon subtotal, but it prevents a heavily discounted order from receiving free shipping when the payable cargo is below ₹999.
+- **Mocked JSON data and Unsplash URLs:** Shipping static JSON and external photography kept deployment zero-config on Vercel, at the cost of needing an inline SVG `onError` fallback if offline.
+- **Plain CSS with tokens over Tailwind:** Slightly more CSS boilerplate, but full control over the editorial-to-calm mode switch and `@media print` receipt layout.
+- **Simplified saved cards:** I skipped persisting full card tokens and kept raw card fields strictly in local React state on `Checkout.tsx`, storing only masked summaries like `Visa •••• 4242` in `lastOrder`.
 
-## 4. What I'd Improve With More Time
-- Add a persisted order history page (`/orders`) so users can revisit past receipts after clicking "Continue shopping".
-- Add Playwright E2E tests in CI alongside the Vitest unit suite to regression-test the full checkout flow automatically.
-- Pre-optimize and self-host product images in `public/` with `srcSet` variants instead of relying on external Unsplash URLs.
+## What Went Wrong & How I Fixed It
+Two real bugs surfaced during testing and are visible in the git history:
+1. **Pay → empty-bag redirect race (`97a331d`):** Calling `clearBag()` in `Checkout.tsx` right before `navigate('/success', { replace: true })` caused `Checkout` to re-render with `items.length === 0` and trigger its empty-bag `<Navigate to="/bag" />` guard. I fixed it with `orderPlacedRef` so once an order is confirmed, the empty-bag guard stands down.
+2. **Header `COUPONS` button overlap (`e7ccce6`):** Applying `.hide-xs` directly to the `COUPONS` link overrode `display: inline-flex` with `display: inline` at `>= 640px`, collapsing the icon gap. Separating `.header-coupons-link` restored proper alignment.
+
+## What I'd Improve With More Time
+- Add Playwright E2E tests in CI alongside the 24 Vitest unit tests.
+- Self-host optimized WebP product images in `public/` instead of external Unsplash links.
+- Add an `/orders` history page so past receipts remain accessible after clicking **Continue shopping**.
+
+## How I Used AI Tools
+AI assisted with scaffolding, CSS layout iteration, and writing Vitest edge-case tests. I reviewed, debugged, and can explain every part of the codebase—especially `src/lib/pricing.ts`, `src/lib/coupons.ts`, `src/store/bagStore.ts`, `src/hooks/useHydration.ts`, and `src/pages/Checkout.tsx`.
